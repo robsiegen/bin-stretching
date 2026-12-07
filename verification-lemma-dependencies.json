@@ -1,0 +1,15 @@
+{
+  "root": "BinStretching.OnlinePacking.manuscript_main",
+  "method": "Lean ConstantInfo types and values, imported at OLeanLevel.private",
+  "proof_verification": "verification.json",
+  "extracted_project_declarations": 8487,
+  "main_theorem_project_lemmas": 1972,
+  "total_project_theorems": 2135,
+  "checked_projected_dependency_paths": 34402,
+  "artifacts_sha256": {
+    "main-theorem-dependencies.html": "3bbd7ee9a2abba118f53169a1f1700124d3b2643a1e0b6492d434c00e9d9f2de",
+    "main-theorem-overview.svg": "3fa91b489534b81342fed95957aeda4315e91ce82a66a41f0cb1870b4e1bc5a7",
+    "main-theorem-overview.png": "d8e96db4110d60f4fa205cfebc634b7dd120dbbf94e7f4147dc6e1d79761e282",
+    "proof-files.html": "8f59b721c4f27522c1aa1edb10d38e9ad67d43bb9a3e0fe8378ffde3bf09be90"
+  }
+}
