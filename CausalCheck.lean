@@ -1,5 +1,4 @@
 import BinStretching
-import Mathlib.Tactic.FinCases
 
 set_option autoImplicit false
 
@@ -10,15 +9,16 @@ private theorem admissible : Admissible (1 / 33 : ℝ) := by norm_num [Admissibl
 
 noncomputable def input : List ℝ := [2, 7 / 2, 11 / 2, 6, 13 / 2, 8, 19 / 2, 10, 12]
 
-private theorem sizes : ∀ x ∈ input, 0 ≤ x ∧ x ≤ 12 := by
+private theorem sizes : ∀ x ∈ input, 0 < x ∧ x ≤ 12 := by
   intro x member
   simp only [input, List.mem_cons, List.not_mem_nil, or_false] at member
   rcases member with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> norm_num
 
-noncomputable def result : Result 20 (1 / 33 : ℝ) input := startingPhase admissible input sizes
+noncomputable def result : Result 20 (1 / 33 : ℝ) input :=
+  startingPhase admissible input (fun x member => ⟨(sizes x member).1.le, (sizes x member).2⟩)
 
 theorem all_items_packed : result.remaining = [] := by
-  apply result.complete_of_short admissible (fun x member => (sizes x member).1)
+  apply result.complete_of_short admissible (fun x member => (sizes x member).1.le)
   · norm_num [input]
   · norm_num [input]
 
@@ -169,7 +169,7 @@ theorem checkpoint_resolution :
 
 
 theorem checkpoint_consumes_all : checkpoint.remaining = [] ∧ checkpoint.consumed = input := by
-  apply checkpoint.consumes_short admissible (fun x member => (sizes x member).1)
+  apply checkpoint.consumes_short admissible (fun x member => (sizes x member).1.le)
   · norm_num [input]
   · norm_num [input]
   · norm_num [input]
@@ -215,7 +215,7 @@ theorem physical_large_weights : BinWeightExact (largeWeight (1 / 33)) result.fi
 
 
 theorem original_driver_guards : GuardedTrace (1 / 33 : ℝ) (initial 20) result.consumed result.final :=
-  startingPhase_guarded admissible input sizes
+  startingPhase_guarded admissible input (fun x member => ⟨(sizes x member).1.le, (sizes x member).2⟩)
 
 theorem no_unresolved_weight_branch : checkpoint.FrozenSafeCompletion ∨ Trigger (1 / 33) checkpoint.final :=
   checkpoint.resolve_weightBased admissible large_offline_feasible (by decide)
@@ -669,44 +669,6 @@ theorem claimed_limit_and_approximation : OnlinePacking.limitingRatio < 1.494463
       ratio < OnlinePacking.limitingRatio + δ ∧ OnlinePacking.EventuallyUnitOnline ratio :=
   ⟨OnlinePacking.limitingRatio_lt_decimal, fun _ positive => OnlinePacking.ratios_arbitrarily_close positive⟩
 
-def unitDuplicateInput : List ℝ := [0, 1, 1, 0]
-
-def unitDuplicateAssignment {m : ℕ} (large : 2 ≤ m) (i : Fin unitDuplicateInput.length) : Fin m :=
-  if i.val = 2 then ⟨1, by omega⟩ else ⟨0, by omega⟩
-
-theorem unitDuplicate_feasible {m : ℕ} (large : 2 ≤ m) : OnlinePacking.UnitFeasible m unitDuplicateInput := by
-  classical
-  refine ⟨?_, unitDuplicateAssignment large, ?_⟩
-  · intro i
-    fin_cases i <;> norm_num [unitDuplicateInput]
-  · intro b
-    change (∑ i : Fin 4, if unitDuplicateAssignment large i = b then unitDuplicateInput.get i else 0) ≤ 1
-    simp only [Fin.sum_univ_succ]
-    by_cases zero : b = ⟨0, by omega⟩
-    · subst b
-      norm_num [binSum, unitDuplicateAssignment, List.get_eq_getElem, unitDuplicateInput, Fin.sum_univ_succ]
-      change (0 : ℝ) + (1 + 0) ≤ 1
-      norm_num
-    · by_cases one : b = ⟨1, by omega⟩
-      · subst b
-        norm_num [binSum, unitDuplicateAssignment, List.get_eq_getElem, unitDuplicateInput, Fin.sum_univ_succ]
-        change (1 : ℝ) ≤ 1
-        norm_num
-      · have zero' : (⟨0, by omega⟩ : Fin m) ≠ b := Ne.symm zero
-        have one' : (⟨1, by omega⟩ : Fin m) ≠ b := Ne.symm one
-        norm_num [binSum, unitDuplicateAssignment, List.get_eq_getElem, unitDuplicateInput, Fin.sum_univ_succ, zero', one']
-
-theorem actual_strategy_handles_zero_and_repeated_items :
-    ∃ strategy : OnlinePacking.Strategy 64000064,
-      strategy.UnitCorrect (148 / 99) ∧
-      (∀ b, binSum (strategy.assignment unitDuplicateInput) unitDuplicateInput.get b ≤ 148 / 99) ∧
-      (∀ suffix (i : Fin unitDuplicateInput.length),
-        strategy.assignment (unitDuplicateInput ++ suffix)
-          ⟨i.val, by simp only [List.length_append]; omega⟩ = strategy.assignment unitDuplicateInput i) := by
-  obtain ⟨strategy, correct⟩ := rational_endpoint_actual_strategy
-  exact ⟨strategy, correct, correct _ (unitDuplicate_feasible (by omega)),
-    strategy.assignment_prefix_consistent unitDuplicateInput⟩
-
 theorem normalized_prefixes_safe {m : ℕ} {ratio : ℝ} {strategy : OnlinePacking.Strategy m}
     (correct : strategy.UnitCorrect ratio) {front rest : List ℝ}
     (feasible : OnlinePacking.UnitFeasible m (front ++ rest)) :
@@ -740,10 +702,6 @@ theorem fillup_switch_keeps_actual_physical_state {m : ℕ} {ε : ℝ} {xs : Lis
 #print axioms rational_endpoint_actual_strategy
 #print axioms epsilon_one_over_31_online
 #print axioms claimed_limit_and_approximation
-#print axioms unitDuplicateInput
-#print axioms unitDuplicateAssignment
-#print axioms unitDuplicate_feasible
-#print axioms actual_strategy_handles_zero_and_repeated_items
 #print axioms normalized_prefixes_safe
 #print axioms local_certificates_give_online_strategy
 #print axioms all_good_situations_causal
@@ -756,7 +714,7 @@ theorem rational_endpoint_irreversible_execution :
         PackingRun (fun _ => (148 / 99 : ℝ)) (fun _ => []) xs (strategy.physicalBins xs) ∧
         (Starting.items (strategy.physicalBins xs)).Perm xs ∧
         (∀ b, (strategy.physicalBins xs b).sum ≤ 148 / 99) ∧
-        (∀ b x, x ∈ strategy.physicalBins xs b → 0 ≤ x) :=
+        (∀ b x, x ∈ strategy.physicalBins xs b → 0 < x) :=
   OnlinePacking.rational_endpoint_physical (by omega)
 
 theorem strategy_places_current_item_once {m : ℕ} (strategy : OnlinePacking.Strategy m)

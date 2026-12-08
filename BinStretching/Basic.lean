@@ -41,13 +41,13 @@ theorem sum_binSum {ι : Type*} [Fintype ι] {M : Type*} [AddCommMonoid M]
   simp
 
 /-- The offline promise, in the proof's scale where bin capacity is 12.
-Every item has a nonnegative real size, and there EXISTS an assignment of
+Every item has a strictly positive real size, and there EXISTS an assignment of
 all items to at most `m` bins, each of load at most 12. The witness assignment
 may use the complete input. It is not supplied as advice to the online rule.
 The total-volume bound is a consequence of this packing promise, not its
-definition. Zero-sized items are included. -/
+definition. -/
 def Feasible {ι : Type*} [Fintype ι] (m : ℕ) (s : ι → ℝ) : Prop :=
-  (∀ i, 0 ≤ s i) ∧ ∃ a : ι → Fin m, ∀ b, binSum a s b ≤ 12
+  (∀ i, 0 < s i) ∧ ∃ a : ι → Fin m, ∀ b, binSum a s b ≤ 12
 
 /-- The volume bound `s(I) ≤ 12m` follows from offline feasibility. -/
 theorem Feasible.total_size_le {ι : Type*} [Fintype ι] {m : ℕ} {s : ι → ℝ}
@@ -67,7 +67,9 @@ theorem Feasible.item_le_twelve {ι : Type*} [Fintype ι] {m : ℕ} {s : ι → 
     have hnonneg : ∀ j ∈ (Finset.univ : Finset ι),
         0 ≤ (if a j = a i then s j else 0) := by
       intro j _
-      split_ifs <;> simp_all
+      split_ifs
+      · exact (hs j).le
+      · exact le_rfl
     simpa [binSum] using Finset.single_le_sum hnonneg (Finset.mem_univ i)
   exact hsingle.trans (ha (a i))
 

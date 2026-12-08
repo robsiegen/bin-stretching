@@ -6,8 +6,8 @@ public import BinStretching.OnlineNormalization
 /-! # The manuscript's main online bin-stretching theorem
 
 The quantified strategy sees only earlier item sizes and the current item.
-Offline capacity is one; repeated and zero-sized items retain their list
-positions. The strict epsilon endpoint is not included.
+Offline capacity is one and every item has strictly positive size. Repeated
+sizes retain their list positions. The strict epsilon endpoint is not included.
 -/
 
 @[expose] public section
@@ -32,8 +32,8 @@ theorem EventuallyOnline.normalized {ε : ℝ} (online : EventuallyOnline ε) :
 /-- Main bin-stretching theorem in unit-capacity notation.
 
 For each fixed ε in the displayed interval, sufficiently many bins admit
-ONE online strategy that packs EVERY finite list which fits offline into
-at most that many unit bins. Each algorithm bin has load at most
+ONE online strategy that packs EVERY finite list of positive sizes which
+fits offline into at most that many unit bins. Each algorithm bin has load at most
 `3 / 2 - ε / 6`. `Strategy` restricts observations to earlier sizes and the
 current arrival; `UnitFeasible` supplies the offline promise.
 
@@ -50,7 +50,7 @@ theorem manuscript_main {ε : ℝ}
     ∀ m : ℕ, N ≤ m →
     -- One strategy chosen before the input.
     ∃ strategy : Strategy m,
-    -- Every finite list satisfying the offline capacity-1 promise.
+    -- Every finite list of positive sizes satisfying the offline capacity-1 promise.
     ∀ xs : List ℝ, UnitFeasible m xs →
     -- The load of every algorithm bin is bounded by the stretch factor.
     ∀ b : Fin m, binSum (strategy.assignment xs) xs.get b ≤ 3 / 2 - ε / 6 :=

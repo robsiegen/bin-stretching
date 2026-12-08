@@ -73,7 +73,7 @@ theorem Run.ignored_nonneg {m : ℕ} {initial capacity ignored : Fin m → ℝ}
       exact ih i
 
 /-- An initial credit survives exactly while its bin has received no
-fill-up item. A zero-sized item still uses the bin and releases it once. -/
+fill-up item. -/
 theorem Run.ignored_eq {m : ℕ} {initial capacity ignored : Fin m → ℝ}
     {initialΦ : ℝ} {xs : List ℝ} {s : State m}
     (h : Run initial capacity ignored initialΦ xs s) :

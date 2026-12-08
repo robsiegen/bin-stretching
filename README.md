@@ -23,7 +23,7 @@ For every fixed
 `1 / 33 ≤ ε < 2 * sqrt (19 / 3) - 5`, sufficiently many bins admit one
 online strategy with stretching factor `3 / 2 - ε / 6`.
 The strategy is chosen before the input and handles every finite list of
-nonnegative real item sizes that fits offline into that many unit bins.
+strictly positive real item sizes that fits offline into that many unit bins.
 It sees only earlier item sizes and the current arrival.
 
 | Definition or theorem | File and line | Meaning |
@@ -34,8 +34,8 @@ It sees only earlier item sizes and the current arrival.
 | `OnlinePacking.manuscript_main` | [BinStretching/MainOnlineTheorem.lean:45](BinStretching/MainOnlineTheorem.lean#L45) | The main theorem, with its quantifiers and hypotheses annotated. |
 | `OnlinePacking.manuscript_main_physical` | [BinStretching/MainOnlineExecution.lean:24](BinStretching/MainOnlineExecution.lean#L24) | Legal physical insertions, item conservation and continuation from the exact earlier bins. |
 
-These names are inside the `BinStretching` namespace. Repeated and
-zero-sized items retain their list positions. Internal proofs use offline
+These names are inside the `BinStretching` namespace. Equal-sized items
+retain their distinct list positions. Internal proofs use offline
 capacity 12 and online capacity `18 - 2 * ε`; normalization divides the
 capacity bound by 12.
 
@@ -117,8 +117,8 @@ Lake command. This validates every pinned package against that installation's
 Existing overrides can be validated with `./Use-SharedMathlib.ps1`.
 These machine-specific paths and compiled files are ignored by Git.
 
-The library contains **453 proof modules** and **2,135 theorems**.
-[Audit.lean](Audit.lean) inspects 2,519 declarations, including 384
+The library contains **453 proof modules** and **2,132 theorems**.
+[Audit.lean](Audit.lean) inspects 2,516 declarations, including 384
 supporting definitions. [CausalCheck.lean](CausalCheck.lean) checks the main
 integration interfaces. [SimplificationCheck.lean](SimplificationCheck.lean)
 checks construction equivalence and the independent Stage-3A calculation.

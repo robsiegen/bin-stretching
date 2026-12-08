@@ -4,8 +4,8 @@ public import BinStretching.StartingSmallVolume
 
 /-! # Best Fit strictly beats acceptable bins preceding its selection
 
-This includes zero-sized items: used bins precede empty bins, and a tie
-cannot make Best Fit prefer an empty bin over an acceptable used bin.
+Used bins precede empty bins. A tie cannot make Best Fit prefer an empty
+bin over an acceptable used bin.
 -/
 
 @[expose] public section

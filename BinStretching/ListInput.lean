@@ -19,8 +19,8 @@ open scoped BigOperators
 
 /-- Offline feasibility for an arrival list, still with capacity 12.
 `Fin xs.length` supplies a different item identity for every position.
-Thus equal sizes and zero sizes are counted with their full multiplicity;
-the order in `xs` is the order in which the online algorithm receives them. -/
+All sizes are strictly positive, and equal sizes retain their full multiplicity.
+The order in `xs` is the order in which the online algorithm receives them. -/
 def ListFeasible (m : ℕ) (xs : List ℝ) : Prop :=
   Feasible m (fun i : Fin xs.length => xs.get i)
 
@@ -33,7 +33,7 @@ theorem ListFeasible.item_bounds {m : ℕ} {xs : List ℝ} (h : ListFeasible m x
     (x : ℝ) (hx : x ∈ xs) : 0 ≤ x ∧ x ≤ 12 := by
   obtain ⟨i, hi⟩ := List.mem_iff_get.mp hx
   constructor
-  · simpa only [hi] using h.1 i
+  · simpa only [hi] using (h.1 i).le
   · simpa only [hi] using h.item_le_twelve i
 
 /-- A precise finite-input version of `thm:ffcase`. The prefix is already

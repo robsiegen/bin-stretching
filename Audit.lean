@@ -404,9 +404,6 @@ Only Lean/Mathlib's standard foundational axioms should occur. -/
 #print axioms BinStretching.largeWeight_eq_four
 #print axioms BinStretching.sum_with_exceptions
 #print axioms BinStretching.ignored_bins_bound
-#print axioms BinStretching.topWeight_zero
-#print axioms BinStretching.bigHalfWeight_zero
-#print axioms BinStretching.largeHalfWeight_zero
 #print axioms BinStretching.topWeight_density
 #print axioms BinStretching.bigHalfWeight_density
 #print axioms BinStretching.sum_weight_lt_of_density

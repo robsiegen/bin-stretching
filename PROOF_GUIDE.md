@@ -27,7 +27,7 @@ Lean code. Read these five landmarks in order.
 
 | Declaration | File and line | What to check |
 | --- | --- | --- |
-| `OnlinePacking.UnitFeasible` | [BinStretching/OnlineNormalization.lean:19](BinStretching/OnlineNormalization.lean#L19) | Nonnegative real sizes and an actual offline packing into at most `m` unit bins, not just a total-volume bound. |
+| `OnlinePacking.UnitFeasible` | [BinStretching/OnlineNormalization.lean:19](BinStretching/OnlineNormalization.lean#L19) | Strictly positive real sizes and an actual offline packing into at most `m` unit bins, not just a total-volume bound. |
 | `OnlinePacking.Strategy` | [BinStretching/OnlineStrategy.lean:22](BinStretching/OnlineStrategy.lean#L22) | The rule receives only the earlier arrival list and the current size. |
 | `OnlinePacking.Strategy.assignment` | [BinStretching/OnlineStrategy.lean:32](BinStretching/OnlineStrategy.lean#L32) | Each list position receives one named bin; later arrivals cannot change that assignment. |
 | `OnlinePacking.manuscript_main` | [BinStretching/MainOnlineTheorem.lean:45](BinStretching/MainOnlineTheorem.lean#L45) | Fix ε, choose a threshold, then for every sufficiently large bin count choose one strategy that handles every feasible input. |
@@ -36,8 +36,8 @@ Lean code. Read these five landmarks in order.
 Names in this guide are inside the `BinStretching` namespace.
 `Fin m` names the available bins. An offline assignment need not use
 all of them, so the promise is packing into at most `m` bins. Items are
-identified by their list positions; repeated and zero-sized items are
-neither discarded nor merged. The statements cover every finite feasible
+identified by their list positions; equal-sized items are neither
+discarded nor merged. The statements cover every finite feasible
 input, and therefore every feasible finite prefix.
 
 `UnitFeasible` asserts that an offline assignment exists.

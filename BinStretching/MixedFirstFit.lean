@@ -6,7 +6,7 @@ public import BinStretching.PackingContents
 /-!
 # First Fit estimates remain valid with additional items from other types
 
-Only the tracked type must obey First Fit. Other nonnegative items may
+Only the tracked type must obey First Fit. Other items may
 be inserted wherever they fit. Rejection witnesses are retained for the
 tracked items, while all physical volume counts toward the lower bound.
 This separates the useful rejection property from the stronger, generally

@@ -7,7 +7,7 @@ public import Mathlib.Data.Nat.Find
 /-!
 # Attained maximum threats over feasible finite continuations
 
-Continuations may contain arbitrary nonnegative real sizes, with repeated
+Continuations may contain arbitrary strictly positive real sizes, with repeated
 sizes kept as distinct list positions. We maximize the number of items
 with weight four, allowing other items in the same continuation. For each
 paper weight the proved `4m` bound justifies searching only counts `0..m`.

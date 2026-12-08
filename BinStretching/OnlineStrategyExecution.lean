@@ -56,7 +56,7 @@ theorem Strategy.UnitCorrect.physical_step {m : ℕ} {ratio : ℝ} {strategy : S
   rw [← Strategy.prefixLoad_eq_assignment, Strategy.prefixLoad_append] at bound
   simp only [↓reduceIte] at bound
   rw [strategy.physicalBins_append_one]
-  exact .cons (strategy past x) x size.1 (by simpa only [strategy.physicalBins_load] using bound) (.nil _)
+  exact .cons (strategy past x) x size.1.le (by simpa only [strategy.physicalBins_load] using bound) (.nil _)
 
 theorem Strategy.UnitCorrect.physical_continuation {m : ℕ} {ratio : ℝ} {strategy : Strategy m}
     (correct : strategy.UnitCorrect ratio) (past future : List ℝ)
@@ -81,14 +81,19 @@ theorem Strategy.UnitCorrect.physical_guarantees {m : ℕ} {ratio : ℝ} {strate
     (correct : strategy.UnitCorrect ratio) (xs : List ℝ) (feasible : UnitFeasible m xs) :
     (Starting.items (strategy.physicalBins xs)).Perm xs ∧
       (∀ b, (strategy.physicalBins xs b).sum ≤ ratio) ∧
-      (∀ b x, x ∈ strategy.physicalBins xs b → 0 ≤ x) := by
+      (∀ b x, x ∈ strategy.physicalBins xs b → 0 < x) := by
   have execution := correct.physical_execution xs feasible
   have empty : Starting.items (fun _ : Fin m => ([] : List ℝ)) = [] :=
     List.flatMap_eq_nil_iff.mpr (fun _ _ => rfl)
-  refine ⟨?_, ?_, execution.nonneg (by simp)⟩
-  · simpa only [empty, List.append_nil] using execution.items
+  have conserved : (Starting.items (strategy.physicalBins xs)).Perm xs := by
+    simpa only [empty, List.append_nil] using execution.items
+  refine ⟨conserved, ?_, ?_⟩
   · intro b
     rw [strategy.physicalBins_load, Strategy.prefixLoad_eq_assignment]
     exact correct xs feasible b
+  · intro b x member
+    have packed : x ∈ Starting.items (strategy.physicalBins xs) :=
+      List.mem_flatMap.mpr ⟨b, by simp, member⟩
+    exact (feasible.item_bounds x (conserved.mem_iff.mp packed)).1
 
 end BinStretching.OnlinePacking

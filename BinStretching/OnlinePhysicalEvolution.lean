@@ -7,8 +7,8 @@ public import Mathlib.Data.List.GetD
 
 A physical evolution supplies the bins after each observed input prefix and
 a certified single insertion for each feasible next arrival. This is enough
-to obtain the strategy and its assignment-capacity theorem, including for
-repeated or zero-sized items.
+to obtain the strategy and its assignment-capacity theorem. Equal-sized
+items retain their distinct arrival positions.
 -/
 
 @[expose] public section

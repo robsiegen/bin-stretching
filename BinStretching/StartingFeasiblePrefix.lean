@@ -15,8 +15,8 @@ theorem Feasible.comap_injective {ι κ : Type*} [Fintype ι] [Fintype κ] {m : 
     (feasible : Feasible m sizes) (f : κ → ι) (injective : Function.Injective f) :
     Feasible m (fun j => sizes (f j)) := by
   classical
-  obtain ⟨nonneg, assignment, capacity⟩ := feasible
-  refine ⟨fun j => nonneg (f j), (fun j => assignment (f j)), fun b => ?_⟩
+  obtain ⟨positive, assignment, capacity⟩ := feasible
+  refine ⟨fun j => positive (f j), (fun j => assignment (f j)), fun b => ?_⟩
   have smaller : binSum (fun j => assignment (f j)) (fun j => sizes (f j)) b =
       ∑ i ∈ Finset.univ.image f, if assignment i = b then sizes i else 0 := by
     rw [Finset.sum_image (fun j _ k _ same => injective same)]
@@ -24,7 +24,7 @@ theorem Feasible.comap_injective {ι κ : Type*} [Fintype ι] [Fintype κ] {m : 
   rw [smaller]
   apply le_trans ?_ (capacity b)
   exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _) (by
-    intro i _ _; split_ifs; exact nonneg i; rfl)
+    intro i _ _; split_ifs; exact (positive i).le; rfl)
 
 theorem ListFeasible.prefix {m : ℕ} {front rest : List ℝ} (feasible : ListFeasible m (front ++ rest)) :
     ListFeasible m front := by
